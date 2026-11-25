@@ -487,6 +487,19 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
 .gnote{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:13.5px;margin-top:26px}
 .gnote svg{width:15px;height:15px;color:var(--gold);flex:none}
 
+/* Sub-category sidebar — auto-built, only appears when the selected category has sub-tagged photos */
+.gbody{display:flex;align-items:flex-start;gap:18px}
+.gsub{display:none;flex:none;flex-direction:column;gap:7px;min-width:132px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;position:sticky;top:92px}
+.gsub.show{display:flex}
+.gsub-t{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);margin:2px 4px 6px}
+.gsub button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:13px;color:var(--ink);transition:.2s;text-align:left}
+.gsub button:hover{border-color:var(--accent-deep)}
+.gsub button.on{background:var(--accent);border-color:var(--accent)}
+.gempty{column-span:all;padding:44px 10px;text-align:center;font:italic 500 17px var(--serif);color:var(--muted)}
+
+/* Keep the notes private: no save-image callout on long-press, no drag-out */
+.gitem img,#lbImg,.zoomwrap canvas{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
+
 /* Lightbox */
 .lb{position:fixed;inset:0;background:rgba(36,27,48,.97);z-index:100;display:none;flex-direction:column;color:#fff}
 .lb.open{display:flex;animation:nfade .25s}
@@ -518,6 +531,7 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
 .pc{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;transition:.2s}
 .pc:hover{transform:scale(1.2)}
 .pc.on{border-color:#fff;transform:scale(1.25);box-shadow:0 0 0 3px rgba(197,175,217,.5)}
+.pc-blur{background:radial-gradient(circle at 30% 26%, #fff 0%, #e9f0f9 32%, #b9cbdf 66%, #8fa9c8 100%)}
 
 /* Toast */
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:12px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;box-shadow:0 18px 40px -12px rgba(47,36,61,.5);opacity:0;pointer-events:none;transition:.3s;z-index:110}
@@ -566,6 +580,9 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
   .exam-row{grid-template-columns:36px 1fr;gap:14px}
   .exam-row .chip{grid-column:2}
   .ggrid{columns:1}
+  .gbody{flex-direction:column;gap:14px}
+  .gsub{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;min-width:0;width:100%}
+  .gsub-t{margin:2px 6px 2px 4px}
   .fgrid{grid-template-columns:1fr;gap:36px;padding:52px 0 36px}
   .fbot{flex-wrap:wrap}
   .lb-hint{display:none}
@@ -1399,22 +1416,28 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
     </div>
 
     <div class="gtabs" id="galleryTabs">
-      <button class="on" data-cat="all" type="button">All</button>
+      <!-- EDIT: main categories (no "All" tab). data-cat must match the cat: of your photos EXACTLY.
+         Sub-category buttons (Lesson 1, Lesson 2 ...) build themselves in the left sidebar
+         as soon as a photo in this category has a sub:"..." tag. -->
       <!-- <button data-cat="campus" type="button">Campus</button>
       <button data-cat="classes" type="button">Classes</button>
       <button data-cat="events" type="button">Events</button>
       <button data-cat="trips" type="button">Trips</button> -->
-      <button data-cat="Deutsch" type="button">Deutsch</button>
+      <button class="on" data-cat="Deutsch" type="button">Deutsch</button>
       <button data-cat="French" type="button">French</button>
       <button data-cat="English" type="button">English</button>
       <button data-cat="Japanese" type="button">Japanese</button>
       <button data-cat="Russian" type="button">Russian</button>
     </div>
 
-    <!-- EDIT: replace the picsum seeds in the script with your real photos -->
-    <div class="ggrid" id="galleryGrid"></div>
+    <!-- EDIT: photos live in the SHOTS list in the script at the bottom.
+         The left sidebar (sub-categories / Lessons) appears automatically. -->
+    <div class="gbody">
+      <aside class="gsub" id="gSub" aria-label="Sub-categories"></aside>
+      <div class="ggrid" id="galleryGrid"></div>
+    </div>
 
-    <div class="gnote"><i data-lucide="info"></i> Scroll to zoom · drag to pan · Pen &amp; Highlighter with size control · 13 colours · Undo (Ctrl+Z) · Esc closes.</div>
+    <div class="gnote"><i data-lucide="info"></i> Scroll to zoom · drag to pan · Pen &amp; Highlighter with size control · 13 colours + Blur · Circle / Rectangle shapes · Undo (Ctrl+Z) · Esc closes.</div>
   </div>
 </section>
 </main>
@@ -1499,7 +1522,7 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
   <div class="pwin-head"><i data-lucide="key-round"></i><b>Staff gallery access</b></div>
   <p class="pwin-sub">This area is for Hilfsprach staff. Enter today's access key to continue.</p>
   <div class="field">
-    <input type="password" id="pwInput" placeholder="Access key" autocomplete="off">
+    <input type="password" id="pwInput" placeholder="Access key" autocomplete="new-password">
     <span class="msg">Wrong access key — please try again</span>
   </div>
   <div class="pwin-actions">
@@ -1512,7 +1535,7 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer">
   <div class="lb-top">
     <span class="lb-title" id="lbTitle">—</span>
-    <span class="lb-hint"><i data-lucide="mouse-pointer-2"></i> scroll = zoom · drag = pan · pen / highlighter = annotate · Ctrl+Z = undo</span>
+    <span class="lb-hint"><i data-lucide="mouse-pointer-2"></i> scroll = zoom · drag = pan · pen / highlighter = annotate · shapes apply colour / blur · Ctrl+Z = undo</span>
     <button class="lb-x" id="lbClose" aria-label="Close"><i data-lucide="x"></i></button>
   </div>
   <div class="lb-stage" id="lbStage">
@@ -1529,6 +1552,8 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
     <span class="lb-sep"></span>
     <button class="lb-btn" id="penBtn" aria-label="Pen"><i data-lucide="pencil"></i></button>
     <button class="lb-btn" id="hlBtn" aria-label="Highlighter"><i data-lucide="highlighter"></i></button>
+    <button class="lb-btn" id="lbShapeC" aria-label="Circle shape" title="Circle — pen: outline · highlighter / blur: fills inside"><i data-lucide="circle"></i></button>
+    <button class="lb-btn" id="lbShapeR" aria-label="Rectangle shape" title="Rectangle — pen: outline · highlighter / blur: fills inside"><i data-lucide="square"></i></button>
     <label class="lb-size" title="Brush size">
       <i data-lucide="sliders-horizontal"></i>
       <input type="range" id="penSize" min="2" max="24" step="1" value="6" aria-label="Brush size">
@@ -1548,6 +1573,7 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
       <button class="pc" type="button" data-color="#B49A55" style="background:#B49A55" aria-label="Gold"></button>
       <button class="pc" type="button" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="White"></button>
       <button class="pc" type="button" data-color="#1A1A1A" style="background:#1A1A1A" aria-label="Black"></button>
+      <button class="pc pc-blur" type="button" data-color="blur" aria-label="Blur" title="Blur — like a colour: pen &amp; shapes blur the photo underneath"></button>
     </span>
     <button class="lb-btn" id="lbUndo" aria-label="Undo last stroke"><i data-lucide="undo-2"></i></button>
     <button class="lb-btn" id="lbClear" aria-label="Clear all annotations"><i data-lucide="eraser"></i></button>
@@ -1771,7 +1797,8 @@ document.querySelectorAll(".acc-head").forEach(h => h.addEventListener("click", 
               Tuesday,   October, 9:05  PM           → tueoct09pm
               Wednesday, September, 7:15 AM          → wedsep07am
    Fail-safe default: hilfsprach1996
-   Correct entry unlocks the gallery for the rest of the browser session.
+   Correct entry unlocks the gallery for 3 HOURS. After that (or when the browser
+   session ends) the key must be entered again.
 =========================================================================== */
 const GAL_DEFAULT = "hilfsprach1996";
 function galleryKey(){
@@ -1783,7 +1810,9 @@ function galleryKey(){
   return days[now.getDay()] + months[now.getMonth()] + hh + ap;
 }
 function galleryOK(){
-  try{ return sessionStorage.getItem("hlp_gal") === "1"; }catch(e){ return false; }
+  let t = 0;
+  try{ t = +sessionStorage.getItem("hlp_gal") || 0; }catch(e){ t = +window.galMem || 0; }
+  return !!t && (Date.now() - t) < (3 * 60 * 60 * 1000); // EDIT: access window in ms — 3 hours
 }
 const pwModal = document.getElementById("pwModal"), pwBg = document.getElementById("pwBg"),
       pwInput = document.getElementById("pwInput");
@@ -1792,7 +1821,8 @@ function closePw(){ pwModal.classList.remove("show","err"); pwBg.classList.remov
 function tryPw(){
   const v = pwInput.value.trim().toLowerCase();
   if(v === galleryKey() || v === GAL_DEFAULT){
-    try{ sessionStorage.setItem("hlp_gal","1"); }catch(e){}
+    const now = Date.now(); // remember WHEN it was unlocked, so it can expire after 3 hours
+    try{ sessionStorage.setItem("hlp_gal", String(now)); }catch(e){ window.galMem = now; }
     closePw();
     toast("Access granted — welcome to the staff gallery");
     if(location.hash !== "#/gallery") location.hash = "#/gallery"; else route();
@@ -1810,31 +1840,63 @@ document.getElementById("pwCancel").addEventListener("click", closePw);
 pwBg.addEventListener("click", closePw);
 pwInput.addEventListener("input", () => pwModal.classList.remove("err"));
 
-/* ---------- Secret gallery ---------- */
-// EDIT: replace these picsum seeds with your real photo URLs
+/* Auto-lock: while the gallery page is open, re-check the 3-hour window every minute.
+   When it expires the viewer closes and the key is asked again. */
+setInterval(() => {
+  if(curPage === "gallery" && !galleryOK()){
+    if(lb.classList.contains("open")) closeLb();
+    location.hash = "#/home";
+    setTimeout(askPw, 350);
+    toast("Gallery session expired — enter the access key again");
+  }
+}, 60000);
+
+/* Private notes: block save-image shortcuts (right-click / long-press menu, drag-out)
+   on gallery & viewer images. A deterrent, not real DRM — screenshots always work. */
+["contextmenu","dragstart"].forEach(ev => document.addEventListener(ev, e => {
+  const t = e.target;
+  if(t && (t.tagName === "IMG" || t.tagName === "CANVAS") && (t.closest("#page-gallery") || t.closest("#lb"))) e.preventDefault();
+}));
+
+/* ---------- Secret gallery ----------
+   HOW TO MANAGE PHOTOS — everything is controlled by this SHOTS list:
+
+   1) Add a photo to a MAIN category (tabs: Deutsch, French, English, Japanese, Russian):
+        {src:"frenchnotes/F1.jpg", cat:"French", t:"Title shown in the viewer"},
+      · src  = path to the image file inside your hosting folder (create the folder, upload the jpg)
+      · cat  = must match a tab's data-cat EXACTLY (same spelling & capitals)
+      · a new main category also needs one <button> in #galleryTabs (top of the page)
+
+   2) Put a photo into a SUB-category (left sidebar, e.g. Lesson 1):
+        {src:"deutschnotes/G13.jpg", cat:"Deutsch", sub:"Lesson 3", t:"..."},
+      · just write sub:"..." — sidebar buttons build themselves, in first-appearance order
+      · a photo WITHOUT sub: always shows in its main category (with or without a sub filter)
+
+   3) A category with no sub-tagged photos simply shows no sidebar (fully flexible).
+   4) Delete a photo by deleting its line. Order of lines = order in the grid. */
 const SHOTS = [
-  {src:"deutschnotes/G1.jpg",       cat:"Deutsch",  t:"Das deutsche Alphabet"},
-  {src:"deutschnotes/G2.jpg",       cat:"Deutsch",  t:"Nummer"},
-  {src:"deutschnotes/G3.jpg",       cat:"Deutsch",  t:"Farbe"},
-  {src:"deutschnotes/G4.jpg",       cat:"Deutsch",  t:"Schulfächer & Personen in der Schule"},
-  {src:"deutschnotes/G5.jpg",       cat:"Deutsch",  t:"Schulalltag & Schulaktivitäten"},
-  {src:"deutschnotes/G6.jpg",       cat:"Deutsch",  t:"Wochentage, Monate & Jahreszeiten"},
-  {src:"deutschnotes/G7.jpg",       cat:"Deutsch",  t:"Deutsch Grammar – Nominativ, Verb & Akkusativ"},
-  {src:"deutschnotes/G7_1.jpg",       cat:"Deutsch",  t:"Class activity – Find N, V and A || Antwort"},
-  {src:"deutschnotes/G8.jpg",       cat:"Deutsch",  t:"Die vier Artikel"},
-  // {src:"deutschnotes/G8_1.jpg",       cat:"Deutsch",  t:"German Articles - Artikel"},
-  {src:"deutschnotes/G9.jpg",       cat:"Deutsch",  t:"Personalpronomen"},
-  {src:"deutschnotes/G9_1.jpg",       cat:"Deutsch",  t:"Class activity – Personalpronomen  "},
-  {src:"deutschnotes/G9_2.jpg",       cat:"Deutsch",  t:"Class activity – Personalpronomen || Antwort"},
-  {src:"deutschnotes/G10.jpg",       cat:"Deutsch",  t:"Sein & Haben"},
-  {src:"deutschnotes/G10_1.jpg",       cat:"Deutsch",  t:"Class activity – Sein & Haben"},
-  {src:"deutschnotes/G11.jpg",       cat:"Deutsch",  t:"German Articles - Artikel"},
-  {src:"deutschnotes/G12.jpg",       cat:"Deutsch",  t:"Possessivartikel"},
-  {src:"deutschnotes/G12_1.jpg",       cat:"Deutsch",  t:"Possessivartikel in Nominativ"},
-  {src:"deutschnotes/G12_2.jpg",       cat:"Deutsch",  t:"Possessivartikel in Akkusativ"},
-  {src:"deutschnotes/G12_3.jpg",       cat:"Deutsch",  t:"Possessivartikel in Nominativ * Akkusativ"},
-  {src:"deutschnotes/G12_4.jpg",       cat:"Deutsch",  t:"Class activity – Nominativ * Akkusativ"},
-  {src:"deutschnotes/G12_5.jpg",       cat:"Deutsch",  t:"Class activity – Nominativ * Akkusativ || Antwort"},
+  {src:"deutschnotes/G1.jpg",       cat:"Deutsch", sub:"Basic", t:"Das deutsche Alphabet"},
+  {src:"deutschnotes/G2.jpg",       cat:"Deutsch", sub:"Basic", t:"Nummer"},
+  {src:"deutschnotes/G3.jpg",       cat:"Deutsch", sub:"Basic", t:"Farbe"},
+  {src:"deutschnotes/G4.jpg",       cat:"Deutsch", sub:"Basic", t:"Schulfächer & Personen in der Schule"},
+  {src:"deutschnotes/G5.jpg",       cat:"Deutsch", sub:"Basic", t:"Schulalltag & Schulaktivitäten"},
+  {src:"deutschnotes/G6.jpg",       cat:"Deutsch", sub:"Basic", t:"Wochentage, Monate & Jahreszeiten"},
+  {src:"deutschnotes/G7.jpg",       cat:"Deutsch", sub:"Deutsch Grammar", t:"Deutsch Grammar – Nominativ, Verb & Akkusativ"},
+  {src:"deutschnotes/G7_1.jpg",     cat:"Deutsch", sub:"Deutsch Grammar", t:"Class activity – Find N, V and A || Antwort"},
+  {src:"deutschnotes/G8.jpg",       cat:"Deutsch", sub:"Deutsch Grammar", t:"Die vier Artikel"},
+  // {src:"deutschnotes/G8_1.jpg",   cat:"Deutsch", sub:"Lesson 2", t:"German Articles - Artikel"},
+  {src:"deutschnotes/G9.jpg",       cat:"Deutsch", sub:"Deutsch Grammar", t:"Personalpronomen"},
+  {src:"deutschnotes/G9_1.jpg",     cat:"Deutsch", sub:"Deutsch Grammar", t:"Class activity – Personalpronomen  "},
+  {src:"deutschnotes/G9_2.jpg",     cat:"Deutsch", sub:"Deutsch Grammar", t:"Class activity – Personalpronomen || Antwort"},
+  {src:"deutschnotes/G10.jpg",      cat:"Deutsch", sub:"Deutsch Grammar", t:"Sein & Haben"},
+  {src:"deutschnotes/G10_1.jpg",    cat:"Deutsch", sub:"Deutsch Grammar", t:"Class activity – Sein & Haben"},
+  {src:"deutschnotes/G11.jpg",      cat:"Deutsch", sub:"Deutsch Grammar", t:"German Articles - Artikel"},
+  {src:"deutschnotes/G12.jpg",      cat:"Deutsch", sub:"Possessivartikel", t:"Possessivartikel"},
+  {src:"deutschnotes/G12_1.jpg",    cat:"Deutsch", sub:"Possessivartikel", t:"Possessivartikel in Nominativ"},
+  {src:"deutschnotes/G12_2.jpg",    cat:"Deutsch", sub:"Possessivartikel", t:"Possessivartikel in Akkusativ"},
+  {src:"deutschnotes/G12_3.jpg",    cat:"Deutsch", sub:"Possessivartikel", t:"Possessivartikel in Nominativ * Akkusativ"},
+  {src:"deutschnotes/G12_4.jpg",    cat:"Deutsch", sub:"Possessivartikel", t:"Class activity – Nominativ * Akkusativ"},
+  {src:"deutschnotes/G12_5.jpg",    cat:"Deutsch", sub:"Possessivartikel", t:"Class activity – Nominativ * Akkusativ || Antwort"},
   // {seed:"hlp-arch",       cat:"deutsch",  t:"The arch on St. Joseph's Street West",      h:1000},
   // {seed:"hlp-a1",         cat:"Deutsch", t:"German A1 · first words",                   h:600},
   // {seed:"hlp-b2",         cat:"Deutsch", t:"B2 debate evening",                         h:450},
@@ -1850,13 +1912,37 @@ const SHOTS = [
 ];
 // SHOTS.forEach(s => s.src = `https://picsum.photos/seed/${s.seed}/800/${s.h}.jpg`);
 
-const grid = document.getElementById("galleryGrid");
+const grid = document.getElementById("galleryGrid"), subBar = document.getElementById("gSub");
 let visible = [];
 
-function renderGrid(cat){
+const gtabs = [...document.querySelectorAll(".gtabs button")];
+let activeCat = (document.querySelector(".gtabs button.on") || gtabs[0]).dataset.cat; // no "All" — a main category is always selected
+let activeSub = null;
+
+/* Sub-categories are DERIVED from the data: every photo with sub:"Lesson 1" feeds the
+   "Lesson 1" button, in first-appearance order. A category whose photos have no sub:
+   tags simply shows no sidebar — the code stays fully flexible. */
+function subsFor(cat){
+  const out = [];
+  SHOTS.forEach(s => { if(s.cat === cat && s.sub && out.indexOf(s.sub) < 0) out.push(s.sub); });
+  return out;
+}
+function renderSubs(){
+  const subs = subsFor(activeCat);
+  if(!subs.length){ subBar.classList.remove("show"); subBar.innerHTML = ""; return; }
+  subBar.innerHTML = `<div class="gsub-t">Sections</div>` + subs.map(x =>
+    `<button type="button"${x === activeSub ? ` class="on"` : ""} data-sub="${x}">${x}</button>`).join("");
+  subBar.classList.add("show");
+  subBar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    activeSub = (activeSub === b.dataset.sub) ? null : b.dataset.sub; // click again = back to all lessons
+    renderSubs(); renderGrid();
+  }));
+}
+function renderGrid(){
   grid.innerHTML = ""; visible = [];
   SHOTS.forEach(s => {
-    if(cat !== "all" && s.cat !== cat) return;
+    if(s.cat !== activeCat) return;
+    if(activeSub && s.sub !== activeSub) return;
     visible.push(s);
     const fig = document.createElement("figure");
     fig.className = "gitem";
@@ -1864,16 +1950,22 @@ function renderGrid(cat){
     fig.addEventListener("click", () => openLb(visible.indexOf(s)));
     grid.appendChild(fig);
   });
+  if(!visible.length){
+    const em = document.createElement("div");
+    em.className = "gempty";
+    em.textContent = activeSub ? "No notes in " + activeSub + " yet." : "No notes here yet.";
+    grid.appendChild(em);
+  }
   drawIcons();
 }
-const gtabs = [...document.querySelectorAll(".gtabs button")];
 gtabs.forEach(b => b.addEventListener("click", () => {
   gtabs.forEach(x => x.classList.toggle("on", x === b));
-  renderGrid(b.dataset.cat);
+  activeCat = b.dataset.cat; activeSub = null; // switching category resets the sub filter
+  renderSubs(); renderGrid();
 }));
-renderGrid("all");
+renderSubs(); renderGrid();
 
-/* ---------- Lightbox: zoom / pan / pen + highlighter + undo ---------- */
+/* ---------- Lightbox: zoom / pan / pen + highlighter + blur + shapes + undo ---------- */
 const lb = document.getElementById("lb"), lbTitle = document.getElementById("lbTitle"),
       lbStage = document.getElementById("lbStage"), zw = document.getElementById("zoomWrap"),
       lbImg = document.getElementById("lbImg"), cv = document.getElementById("lbCanvas"),
@@ -1882,6 +1974,7 @@ const lb = document.getElementById("lb"), lbTitle = document.getElementById("lbT
       penSizeEl = document.getElementById("penSize"), penSizeVal = document.getElementById("penSizeVal");
 let scale = 1, tx = 0, ty = 0, cur = 0;
 let penOn = false, tool = "pen", penColor = "#E5484D", penSize = 6;
+let shapeMode = null, shapeDrag = null; // shapeMode: null | "circle" | "rect"
 let strokes = [], curStroke = null; // strokes use NORMALIZED coords (0..1) so they survive resizing
 
 function sizeCanvas(){
@@ -1907,6 +2000,8 @@ function drawDot(s, p){
   ctx.globalAlpha = 1;
 }
 function drawStroke(s){
+  if(s.type === "shape") return drawShapeStroke(s);   // circle / rectangle
+  if(s.color === "blur") return drawBlurStroke(s);    // blur acts like an extra colour
   if(s.points.length === 1) return drawDot(s, s.points[0]);
   const hl = s.tool === "hl";
   ctx.globalAlpha = hl ? .32 : 1;
@@ -1925,6 +2020,113 @@ function drawStroke(s){
 function redraw(){ ctx.clearRect(0, 0, cv.width, cv.height); strokes.forEach(drawStroke); }
 function clearInk(){ strokes = []; redraw(); }
 function undoInk(){ if(strokes.length){ strokes.pop(); redraw(); } }
+
+/* --- blur & shape engine ---
+   The photo is re-drawn softly blurred into an offscreen canvas (blurBitmap).
+   Strokes/shapes whose colour is "blur" stamp that bitmap through their own
+   silhouette, so blur behaves exactly like an extra colour in the palette.
+   Blur applies to the PHOTO only — ink drawn earlier stays sharp on top.  */
+const hasCanvasFilter = ("filter" in ctx);
+let blurCv = null, blurKey = "";
+function imgRect(){ // where the photo actually sits inside the canvas (object-fit: contain)
+  const iw = lbImg.naturalWidth, ih = lbImg.naturalHeight;
+  if(!iw || !ih) return null;
+  const sc = Math.min(cv.width / iw, cv.height / ih);
+  const w = iw * sc, h = ih * sc;
+  return { x:(cv.width - w) / 2, y:(cv.height - h) / 2, w, h };
+}
+function blurBitmap(){
+  const key = lbImg.src + "|" + cv.width;
+  if(blurCv && blurKey === key) return blurCv;
+  const rect = imgRect();
+  if(!rect) return null;
+  const R = Math.max(8, Math.round(12 * cv.width / 1000)); // EDIT: blur strength (px at 1000px-wide canvas)
+  blurCv = document.createElement("canvas");
+  blurCv.width = cv.width; blurCv.height = cv.height;
+  const b = blurCv.getContext("2d");
+  if(hasCanvasFilter){
+    b.filter = "blur(" + R + "px)";
+    b.drawImage(lbImg, rect.x, rect.y, rect.w, rect.h);
+    b.filter = "none";
+  } else {
+    // fallback for older Safari: downscale → upscale gives a soft blur everywhere
+    const f = 8, t = document.createElement("canvas");
+    t.width = Math.max(1, Math.round(rect.w / f)); t.height = Math.max(1, Math.round(rect.h / f));
+    t.getContext("2d").drawImage(lbImg, 0, 0, t.width, t.height);
+    b.imageSmoothingEnabled = true;
+    b.drawImage(t, rect.x, rect.y, rect.w, rect.h);
+  }
+  blurKey = key;
+  return blurCv;
+}
+function drawBlurStroke(s){ // freehand blur — stamps blurred photo along the path
+  const src = blurBitmap();
+  if(!src) return;
+  const k = cv.width / 1000;
+  const r = Math.max(2, (s.tool === "hl" ? s.size * 3.4 : s.size) * k) / 2;
+  const step = Math.max(1.5, r * 0.6); // dab spacing
+  const dab = p => {
+    const x0 = Math.max(0, Math.floor(p.x - r)), y0 = Math.max(0, Math.floor(p.y - r));
+    const x1 = Math.min(cv.width, Math.ceil(p.x + r)), y1 = Math.min(cv.height, Math.ceil(p.y + r));
+    if(x1 <= x0 || y1 <= y0) return;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(src, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+    ctx.restore();
+  };
+  const pts = s.points.map(p => ({ x:p.x * cv.width, y:p.y * cv.height }));
+  if(pts.length === 1) return dab(pts[0]);
+  let a = pts[0], acc = 0;
+  dab(a);
+  for(let i = 1; i < pts.length; i++){
+    const b = pts[i];
+    let d = Math.hypot(b.x - a.x, b.y - a.y);
+    while(acc + d >= step){
+      const t = (step - acc) / d;
+      a = { x:a.x + (b.x - a.x) * t, y:a.y + (b.y - a.y) * t };
+      dab(a);
+      d = Math.hypot(b.x - a.x, b.y - a.y);
+      acc = 0;
+    }
+    acc += d; a = b;
+  }
+}
+function shapeGeom(s){ // normalized corners → pixel bounding box
+  const a = s.points[0], b = s.points[1];
+  const x1 = Math.min(a.x, b.x) * cv.width, y1 = Math.min(a.y, b.y) * cv.height;
+  const x2 = Math.max(a.x, b.x) * cv.width, y2 = Math.max(a.y, b.y) * cv.height;
+  return { x1, y1, x2, y2, w:x2 - x1, h:y2 - y1, cx:(x1 + x2) / 2, cy:(y1 + y2) / 2, rx:(x2 - x1) / 2, ry:(y2 - y1) / 2 };
+}
+function shapePath(s){
+  const g = shapeGeom(s);
+  ctx.beginPath();
+  if(s.shape === "circle") ctx.ellipse(g.cx, g.cy, Math.max(.1, g.rx), Math.max(.1, g.ry), 0, 0, Math.PI * 2);
+  else ctx.rect(g.x1, g.y1, g.w, g.h);
+}
+function drawShapeStroke(s){
+  if(s.color === "blur"){                 // blur everything INSIDE the shape
+    const src = blurBitmap();
+    if(!src) return;
+    ctx.save();
+    shapePath(s); ctx.clip();
+    ctx.drawImage(src, 0, 0, cv.width, cv.height);
+    ctx.restore();
+    return;
+  }
+  if(s.tool === "hl"){                    // highlight everything INSIDE the shape
+    ctx.save();
+    shapePath(s);
+    ctx.globalAlpha = .32; ctx.fillStyle = s.color; ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+    return;
+  }
+  shapePath(s);                           // pen → outline of the shape
+  ctx.strokeStyle = s.color;
+  ctx.lineWidth = Math.max(1, s.size * (cv.width / 1000));
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.stroke();
+}
 
 function zoomAt(cx, cy, f){
   const r = lbStage.getBoundingClientRect(), px = cx - r.left, py = cy - r.top;
@@ -1948,7 +2150,7 @@ function openLb(i){
   requestAnimationFrame(fresh); // stage only has size once visible
 }
 function closeLb(){ lb.classList.remove("open"); document.body.classList.remove("lock"); penOff(); }
-function penOff(){ penOn = false; lbStage.classList.remove("pen"); penBtn.classList.remove("on"); hlBtn.classList.remove("on"); }
+function penOff(){ penOn = false; lbStage.classList.remove("pen"); penBtn.classList.remove("on"); hlBtn.classList.remove("on"); shapeDrag = null; }
 function setTool(t){ tool = t; penOn = true; lbStage.classList.add("pen"); penBtn.classList.toggle("on", t === "pen"); hlBtn.classList.toggle("on", t === "hl"); }
 function stepLb(d){ openLb((cur + d + visible.length) % visible.length); }
 
@@ -1976,26 +2178,44 @@ lbStage.addEventListener("pointermove", e => {
   pan = null; lbStage.classList.remove("grabbing");
 }));
 
-/* pen & highlighter */
+/* pen, highlighter & shapes */
 function inkPos(e){
   const r = cv.getBoundingClientRect();
   return { x:(e.clientX - r.left) / r.width, y:(e.clientY - r.top) / r.height };
 }
+function shapePreview(){
+  return { type:"shape", shape:shapeMode, color:penColor, size:penSize, tool, points:[shapeDrag.a, shapeDrag.b] };
+}
 cv.addEventListener("pointerdown", e => {
   if(!penOn) return;
   e.preventDefault();
+  if(shapeMode){ shapeDrag = { a:inkPos(e), b:inkPos(e) }; cv.setPointerCapture(e.pointerId); return; }
   curStroke = { color:penColor, size:penSize, tool, points:[inkPos(e)] };
   strokes.push(curStroke);
   cv.setPointerCapture(e.pointerId);
   drawStroke(curStroke);
 });
 cv.addEventListener("pointermove", e => {
+  if(shapeDrag){ // live shape preview
+    shapeDrag.b = inkPos(e);
+    redraw();
+    drawShapeStroke(shapePreview());
+    return;
+  }
   if(!curStroke) return;
   curStroke.points.push(inkPos(e));
   redraw();
   drawStroke(curStroke);
 });
 ["pointerup","pointercancel"].forEach(ev => cv.addEventListener(ev, () => {
+  if(shapeDrag){
+    const s = shapePreview();
+    shapeDrag = null;
+    const g = shapeGeom(s);
+    if(g.w > 4 && g.h > 4) strokes.push(s); // ignore tiny or flat accidental drags
+    redraw();
+    return;
+  }
   if(curStroke){ curStroke = null; redraw(); }
 }));
 
@@ -2005,6 +2225,18 @@ document.getElementById("lbZoomOut").addEventListener("click", () => { const r =
 document.getElementById("lbReset").addEventListener("click", resetView);
 penBtn.addEventListener("click", () => { (penOn && tool === "pen") ? penOff() : setTool("pen"); });
 hlBtn.addEventListener("click",  () => { (penOn && tool === "hl")  ? penOff() : setTool("hl"); });
+
+/* circle / rectangle shapes — what lands inside depends on the active colour:
+   normal colour + highlighter = highlight fill · blur colour = blur fill · pen = outline */
+const shapeCB = document.getElementById("lbShapeC"), shapeRB = document.getElementById("lbShapeR");
+function setShape(m){
+  shapeMode = (shapeMode === m) ? null : m;
+  shapeCB.classList.toggle("on", shapeMode === "circle");
+  shapeRB.classList.toggle("on", shapeMode === "rect");
+  if(shapeMode && !penOn) setTool(tool); // picking a shape enables drawing, like picking a colour
+}
+shapeCB.addEventListener("click", () => setShape("circle"));
+shapeRB.addEventListener("click", () => setShape("rect"));
 penSizeEl.addEventListener("input", () => { penSize = +penSizeEl.value; penSizeVal.textContent = penSizeEl.value; });
 document.getElementById("lbUndo").addEventListener("click", undoInk);
 document.getElementById("lbClear").addEventListener("click", clearInk);
