@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ================= SEO ================= -->
-<title>Hilfsprach · German Classes in Nagercoil (Kanyakumari) — Deutschkurse A1–C2 Online &amp; Offline</title>
-<meta name="description" content="Hilfsprach Institute of Languages, Nagercoil (Kanyakumari): Deutschkurse A1–C2 mit Goethe-, telc- & TestDaF-Vorbereitung, IELTS Coaching, Französisch, Japanisch & Russisch. Klassen online & offline — für Lernende in Nagercoil, Kanyakumari, Indien & Europa. Kleine Gruppen von 8, zertifizierte Trainer, gratis Einstufungstest jeden Samstag.">
+<title>Hilfsprach · German Classes in Nagercoil | A1–C2 &amp; IELTS</title>
+<meta name="description" content="German A1–C2, IELTS, French, Japanese &amp; Russian classes in Nagercoil — online &amp; offline. Small batches of 8, certified trainers. Free placement test.">
 <meta name="keywords" content="German classes in Nagercoil, Deutschkurs Nagercoil, Deutsch lernen Kanyakumari, Sprachschule Nagercoil, Hilfsprach, Goethe Zertifikat Vorbereitung, telc Deutsch, TestDaF Vorbereitung, IELTS coaching Nagercoil, Deutschkurse online, online German classes India, German classes for Europe, learn German A1 B1 B2 C1 C2, Ausbildung Deutsch, German for nursing Germany, French classes Nagercoil, Japanese classes Nagercoil, Russian classes Nagercoil, online language classes worldwide, language institute Kanyakumari">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Hilfsprach Institute of Languages">
@@ -20,12 +20,21 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hilfsprach · Institute of Languages">
-<meta property="og:title" content="Hilfsprach — Deutschkurse & Language Institute in Nagercoil (Online & Offline)">
-<meta property="og:description" content="German · English · French · Japanese · Russian. Small batches of 8, certified trainers — at our Nagercoil campus or live online. Learners across India, the UK, the Middle East, Europe & worldwide.">
+<meta property="og:title" content="Hilfsprach · German &amp; Language Classes in Nagercoil">
+<meta property="og:description" content="German · English · French · Japanese · Russian — small batches of 8, certified trainers. Online &amp; offline from Nagercoil. Free placement test every Saturday.">
 <meta property="og:url" content="https://www.hilfsprach.com/">
 <meta property="og:locale" content="en_IN">
 <meta property="og:locale:alternate" content="de_DE">
+<!-- NO-PREVIEW FIX: og:image + twitter:image were MISSING — WhatsApp/Facebook/LinkedIn/X cannot build a share card without an image. -->
+<!-- They must be ABSOLUTE https urls. They now point at your logo so a preview appears as soon as you deploy. -->
+<!-- For a richer card: make a 1200×630 image (classroom photo + logo), save it as og-cover.jpg next to index.html, -->
+<!-- then swap BOTH urls below to https://www.hilfsprach.com/og-cover.jpg -->
+<meta property="og:image" content="https://www.hilfsprach.com/logo/HilfSprachLanguageInstitutePreview.png">
+<meta property="og:image:alt" content="Hilfsprach Institute of Languages">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hilfsprach · German &amp; Language Classes in Nagercoil">
+<meta name="twitter:description" content="German · English · French · Japanese · Russian — small batches of 8, certified trainers. Online &amp; offline from Nagercoil. Free placement test every Saturday.">
+<meta name="twitter:image" content="https://www.hilfsprach.com/logo/HilfSprachLanguageInstitutePreview.png">
 
 <script type="application/ld+json">
 {
@@ -34,6 +43,7 @@
   "name": "Hilfsprach · Institute of Languages",
   "alternateName": "Hilfsprach Sprachschule Nagercoil",
   "slogan": "Nothing Is Left Unturned",
+  "sameAs": [ "https://www.instagram.com/hilfsprach" ],
   "url": "https://www.hilfsprach.com/",
   "description": "Sprachinstitut in Nagercoil (Kanyakumari, Tamil Nadu). Deutschkurse A1–C2 (Goethe, telc, TestDaF), IELTS, Französisch, Japanisch & Russisch — als Präsenzkurs vor Ort und als Live-Online-Kurs für Lernende weltweit.",
   "founder": { "@type": "Person", "name": "Angalo Hentich T" },
@@ -192,12 +202,27 @@ em.gold{font-style:italic;color:var(--gold)}
 .arch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 22px 22px}
 .arch figcaption{display:flex;gap:9px;align-items:baseline;margin-top:16px;font:italic 500 13.5px var(--serif);color:var(--muted)}
 .arch figcaption::before{content:"";width:18px;height:1.5px;background:var(--gold);flex:none;align-self:center}
-.seal{position:absolute;left:-32px;bottom:48px;width:112px;height:112px;background:var(--card);border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;box-shadow:0 16px 34px -14px rgba(47,36,61,.35)}
-/* .seal-svg{position:absolute;inset:5px;animation:spin 18s linear infinite} */
-.seal-svg{position:absolute;inset:5px;animation:spin 30s linear infinite}
-.seal-svg text{font:600 9px var(--sans);letter-spacing:1.5px;fill:var(--gold)}
-.seal svg:not(.seal-svg){width:22px;height:22px;color:var(--ink)}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* Hero collage — freeform photo stack, no outer frame, no spinning badge, and NO arch:
+   plain rounded corners on every photo. EACH photo carries the site's gold offset line
+   (the old .arch::before motif) — the line lives on the .hc wrapper via ::before,
+   because <img> elements can't hold pseudo-elements. */
+.arch.noframe{width:min(470px,92%)}
+.arch.noframe::before{display:none}
+.collage{position:relative;width:100%;aspect-ratio:10/11}
+.collage .hc{position:absolute;display:block;margin:0;isolation:isolate}
+.collage .hc::before{content:"";position:absolute;inset:0;transform:translate(14px,-14px);border:1.5px solid var(--gold);border-radius:inherit;z-index:-1;pointer-events:none}
+.collage .hc img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+/* main photo (top-left, tallest) */
+.collage .w-main{top:0;left:0;width:57%;height:78%;border-radius:18px;box-shadow:0 18px 38px -20px rgba(47,36,61,.4)}
+/* small cards — white photo-print border + slight tilt */
+.collage .hc-card{border:5px solid #fff;box-shadow:0 16px 32px -16px rgba(47,36,61,.45)}
+.collage .w-a{top:0;right:0;width:50%;height:44%;border-radius:18px;transform:rotate(1.5deg)}
+.collage .w-b{bottom:0;right:0;width:46%;height:40%;border-radius:18px;transform:rotate(-2deg);z-index:1}
+/* 4th photo (optional) — small card on the big photo's lower-left corner.
+   Un-comment the w-c line in the HTML to use it. */
+.collage .w-c{bottom:0;left:0;width:32%;height:26%;border-radius:18px;transform:rotate(2deg);z-index:2}
+/* Spinning "SPEAK · LISTEN · READ · WRITE · REPEAT" badge removed per request:
+   the .seal / .seal-svg rules and @keyframes spin are gone together with the markup. */
 
 /* Ticker */
 .tick{background:var(--ink);overflow:hidden;padding:15px 0}
@@ -599,7 +624,6 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
   .reveal{opacity:1;transform:none}
 } */
 @media(max-width:860px){
-  .seal-svg{animation-duration:36s}
   .tick-track{animation-duration:70s}
 }
 </style>
@@ -666,14 +690,21 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
         </button>
       </div>
 
-      <figure class="hero-media arch">
-        <!-- EDIT: replace with a real photo of the founder -->
-        <img src="faculty/AngaloHentichT.jpeg" alt="Angalo Hentich T, founder of Hilfsprach language institute, Nagercoil">
-        <figcaption>Angalo Hentich T · Founder &amp; Head of German, with his evening B2 batch</figcaption>
-        <div class="seal" aria-hidden="true">
-          <svg class="seal-svg" viewBox="0 0 120 120"><defs><path id="cir" d="M60 60 m -44 0 a 44 44 0 1 1 88 0 a 44 44 0 1 1 -88 0"/></defs><text><textPath href="#cir">SPEAK · LISTEN · READ · WRITE · REPEAT ·</textPath></text></svg>
-          <span data-lucide="languages"></span>
+      <figure class="hero-media arch noframe">
+        <!-- EDIT: HERO COLLAGE (freeform — no frame, no arch, no spinning badge).
+             w-main = tall photo (left) · w-a = top-right card · w-b = bottom-right card.
+             Every photo automatically gets the gold offset line via its .hc wrapper.
+             Drop your 3 evening-B2 photos into a "hero" folder and edit the 3 src paths below.
+             Got a 4th photo? Un-comment the w-c line. -->
+        <div class="collage">
+          <span class="hc w-main"><img src="logo/162881.jpg" alt="Angalo Hentich T, founder of Hilfsprach, with his evening B2 batch"></span>
+          <span class="hc w-a hc-card"><img src="logo/2.jpeg" alt="Hilfsprach class in session"></span>
+          <span class="hc w-b hc-card"><img src="logo/3.jpeg" alt="Hilfsprach evening B2 batch"></span>
+          <!-- <span class="hc w-c hc-card"><img src="logo/2.jpeg" alt="Hilfsprach evening B2 batch"></span> -->
+          <!-- <span class="hc w-c hc-card"><img src="hero/photo4.jpg" alt="Hilfsprach students"></span> -->
         </div>
+        <!-- EDIT: collage caption -->
+        <!-- <figcaption>Inside our classrooms — founder, faculty &amp; batches</figcaption> -->
       </figure>
 
       <!-- News popup (auto-opens on laptop/tablet only — see script) -->
@@ -1264,6 +1295,15 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
         <p>Weekly German club and foundation batches introducing students to German language and culture.</p>
         <span class="af-go">Visit page <i data-lucide="arrow-up-right"></i></span>
       </a>
+      <!-- EDIT: Mother Teresa Matric Hr. Sec. School, Mylacode — drop the school logo into affiliates/mother-teresa-logo.png (or edit the filename below). -->
+      <!-- When you have the school's website, change this <div class="afcard"> into <a class="afcard" href="SCHOOL-URL" target="_blank" rel="noopener"> ... </a> and add: <span class="af-go">Visit website <i data-lucide="arrow-up-right"></i></span> -->
+      <!-- If classes have not started yet, change the status line to: <span class="af-status soon"><i></i> Launching next term</span> -->
+      <div class="afcard">
+        <span class="af-logo"><img src="affiliates/mother-teresa-logo.png" alt="Mother Teresa Matric Higher Secondary School, Mylacode — logo" loading="lazy"></span>
+        <b>Mother Teresa Matric Hr. Sec. School</b>
+        <span class="af-status live"><i></i> German · Classes running now</span>
+        <p>German taught on campus at Mylacode by Hilfsprach faculty — regular class periods introducing school students to German language and culture.</p>
+      </div>
       <!-- EDIT: placeholder project — update name, logo file logos/school-placeholder-1.svg & link when the school is confirmed. Delete this card if not needed. -->
       <!-- <div class="afcard soon">
         <span class="af-logo"><img src="logos/school-placeholder-1.svg" alt="School logo — coming soon" loading="lazy"></span>
@@ -1459,10 +1499,14 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
         <!-- Social icons are inline SVGs so they always render -->
         <div class="fsoc">
           <!-- EDIT: link your real profiles -->
-          <!-- <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a> -->
-          <!-- <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a> -->
+          <a href="https://www.instagram.com/hilfsprach" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <!-- EDIT: paste your Facebook page URL into href (leave # until then) -->
+          <!-- <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a> -->
           <!-- <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a> -->
-          <!-- <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4v1.5A5.5 5.5 0 0 1 16 8z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a> -->
+          <!-- EDIT: paste your LinkedIn page URL into href (leave # until then) -->
+          <!-- <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4v1.5A5.5 5.5 0 0 1 16 8z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a> -->
+          <!-- EDIT: paste your X (Twitter) profile URL into href (leave # until then) -->
+          <!-- <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a> -->
           <a data-wa="quick chat" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
         </div>
       </div>
@@ -1631,6 +1675,8 @@ function route(){
   }
 
   curPage = id;
+  /* Floating WhatsApp/call buttons stay off the secret gallery page */
+  document.querySelector(".fab").style.display = (id === "gallery") ? "none" : "";
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + id));
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === id));
   document.body.classList.remove("nav-open");
