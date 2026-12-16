@@ -12,10 +12,13 @@
 <meta name="author" content="Hilfsprach Institute of Languages">
 <meta name="geo.region" content="IN-TN">
 <meta name="geo.placename" content="Nagercoil, Kanyakumari, Tamil Nadu">
-<meta name="geo.position" content="8.1780;77.4192">
-<meta name="ICBM" content="8.1780, 77.4192">
+<meta name="geo.position" content="8.179796;77.411069">
+<meta name="ICBM" content="8.179796, 77.411069">
 <meta name="theme-color" content="#3F3150">
-<!-- EDIT: replace with your real domain -->
+<!-- DOMAIN FIX: the site is served at https://hilfsprach.com (GitHub Pages) — the www
+     host is NOT served (curl returns nothing), so every og:url / og:image / twitter:image
+     pointing at www.hilfsprach.com was a dead link and WhatsApp/Facebook could not
+     download the image => no share preview. All URLs below use the working apex domain. -->
 <link rel="canonical" href="https://hilfsprach.com/">
 
 <meta property="og:type" content="website">
@@ -27,8 +30,8 @@
 <meta property="og:locale:alternate" content="de_DE">
 <!-- NO-PREVIEW FIX: og:image + twitter:image were MISSING — WhatsApp/Facebook/LinkedIn/X cannot build a share card without an image. -->
 <!-- They must be ABSOLUTE https urls. They now point at your logo so a preview appears as soon as you deploy. -->
-<!-- For a richer card: make a 1200×630 image (classroom photo + logo), save it as og-cover.jpg next to index.html, -->
-<!-- then swap BOTH urls below to https://hilfsprach.com/og-cover.jpg -->
+<!-- For a richer card: make a 1200×630 image (classroom photo + logo), save it as og-cover.jpg next to index.html,
+     then swap BOTH urls below to https://hilfsprach.com/og-cover.jpg -->
 <meta property="og:image" content="https://hilfsprach.com/logo/HilfSprachLanguageInstitutePreview.png">
 <meta property="og:image:alt" content="Hilfsprach Institute of Languages">
 <meta name="twitter:card" content="summary_large_image">
@@ -58,7 +61,7 @@
     "postalCode": "629001",
     "addressCountry": "IN"
   },
-  "geo": { "@type": "GeoCoordinates", "latitude": 8.1780, "longitude": 77.4192 },
+  "geo": { "@type": "GeoCoordinates", "latitude": 8.179796, "longitude": 77.411069 },
   "openingHours": "Mo-Sa 09:00-18:00",
   "areaServed": [
     { "@type": "City", "name": "Nagercoil" },
@@ -213,7 +216,7 @@ em.gold{font-style:italic;color:var(--gold)}
 .collage .hc::before{content:"";position:absolute;inset:0;transform:translate(14px,-14px);border:1.5px solid var(--gold);border-radius:inherit;z-index:-1;pointer-events:none}
 .collage .hc img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 /* main photo (top-left, tallest) */
-.collage .w-main{top:0;left:0;width:57%;height:78%;border-radius:18px;box-shadow:0 18px 38px -20px rgba(47,36,61,.4)}
+.collage .w-main{top:0;left:0;width:57%;height:94%;border-radius:18px;box-shadow:0 18px 38px -20px rgba(47,36,61,.4)}
 /* small cards — white photo-print border + slight tilt */
 .collage .hc-card{border:5px solid #fff;box-shadow:0 16px 32px -16px rgba(47,36,61,.45)}
 .collage .w-a{top:0;right:0;width:50%;height:44%;border-radius:18px;transform:rotate(1.5deg)}
@@ -1288,13 +1291,13 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
         <span class="af-go">Visit website <i data-lucide="arrow-up-right"></i></span>
       </a>
       <!-- EDIT: New Global School — verify this link is the school's official page/website and update if needed; replace logos/new-global-school.svg with the real logo when available -->
-      <a class="afcard" href="https://www.facebook.com/globalschoolplus" target="_blank" rel="noopener">
+      <!-- <a class="afcard" href="https://www.facebook.com/globalschoolplus" target="_blank" rel="noopener">
         <span class="af-logo"><img src="affiliates/new_global_school.jpg" alt="New Global School logo" loading="lazy"></span>
         <b>New Global School</b>
         <span class="af-status live"><i></i> German · Classes running now</span>
         <p>Weekly German club and foundation batches introducing students to German language and culture.</p>
         <span class="af-go">Visit page <i data-lucide="arrow-up-right"></i></span>
-      </a>
+      </a> -->
       <!-- EDIT: Mother Teresa Matric Hr. Sec. School, Mylacode — drop the school logo into affiliates/mother-teresa-logo.png (or edit the filename below). -->
       <!-- When you have the school's website, change this <div class="afcard"> into <a class="afcard" href="SCHOOL-URL" target="_blank" rel="noopener"> ... </a> and add: <span class="af-go">Visit website <i data-lucide="arrow-up-right"></i></span> -->
       <!-- If classes have not started yet, change the status line to: <span class="af-status soon"><i></i> Launching next term</span> -->
@@ -1441,7 +1444,11 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
     </div>
 
     <div style="margin-top:44px">
-      <iframe class="map-frame map-lg" src="https://www.google.com/maps?q=St+Josephs+Street+West,+Lutheran+Road,+Nagercoil-629001,+Kanyakumari&output=embed" loading="lazy" title="Hilfsprach — 98/A1 St. Joseph's Street, West Lutheran Road, Nagercoil 629001"></iframe>
+      <!-- MAP FIX: replaced the address-search embed (pin landed on the street centroid) with the
+           official Google Business embed pinning "HILFSPRACH GERMAN LANGUAGE INSTITUTE" exactly.
+           To swap it again: open your listing on Google Maps → Share → Embed a map → copy ONLY the
+           src="..." URL of the <iframe> it gives you, and paste it below (keep class/loading/title). -->
+      <iframe class="map-frame map-lg" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d493.6534701790283!2d77.4110685837893!3d8.179795892884588!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b04f18b5db1ad71%3A0x721a65a40a15e9ec!2sHILFSPRACH%20GERMAN%20LANGUAGE%20INSTITUTE!5e0!3m2!1sen!2sin!4v1797403260351!5m2!1sen!2sin" loading="lazy" title="Hilfsprach — 98/A1 St. Joseph's Street, West Lutheran Road, Nagercoil 629001"></iframe>
     </div>
   </div>
 </section>
@@ -1501,12 +1508,12 @@ footer h4{font:600 17px var(--serif);color:#fff;margin-bottom:18px}
           <!-- EDIT: link your real profiles -->
           <a href="https://www.instagram.com/hilfsprach" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
           <!-- EDIT: paste your Facebook page URL into href (leave # until then) -->
-          <!-- <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a> -->
+          <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
           <!-- <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a> -->
           <!-- EDIT: paste your LinkedIn page URL into href (leave # until then) -->
-          <!-- <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4v1.5A5.5 5.5 0 0 1 16 8z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a> -->
+          <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4v1.5A5.5 5.5 0 0 1 16 8z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
           <!-- EDIT: paste your X (Twitter) profile URL into href (leave # until then) -->
-          <!-- <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a> -->
+          <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
           <a data-wa="quick chat" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
         </div>
       </div>
